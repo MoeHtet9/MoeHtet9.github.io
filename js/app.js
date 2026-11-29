@@ -1,114 +1,84 @@
-$(document).ready(function () {
-  const $window = $(window);
-  const $navbar = $('#mainNav');
-  const $backToTop = $('.back-top');
-  const $navLinks = $('.nav-link');
-  const $navMenu = $('#navMenu');
-
-  // Keep the footer year current.
-  $('#year').text(new Date().getFullYear());
-
-  // Update navigation state and reveal elements while scrolling.
-  function updatePage() {
-    const scrollTop = $window.scrollTop();
-    const viewportBottom = scrollTop + $window.height();
-
-    $navbar.toggleClass('scrolled', scrollTop > 35);
-    $backToTop.toggleClass('show', scrollTop > 450);
-
-    $navLinks.each(function () {
-      const $link = $(this);
-      const $section = $($link.attr('href'));
-
-      if (!$section.length) return;
-
-      const sectionTop = $section.offset().top - 150;
-      const sectionBottom = sectionTop + $section.outerHeight();
-      const isActive = scrollTop >= sectionTop && scrollTop < sectionBottom;
-
-      if (isActive) {
-        $navLinks.removeClass('active');
-        $link.addClass('active');
+  $(function () {
+      // 1. Generate falling light-blue particles for background
+      const $particles = $('#particles');
+      for (let i = 0; i < 34; i++) {
+        $('<i class="petal"></i>')
+          .css({
+            left: Math.random() * 100 + '%',
+            animationDuration: (7 + Math.random() * 9) + 's',
+            animationDelay: (-Math.random() * 14) + 's',
+            transform: 'scale(' + (0.5 + Math.random()) + ')'
+          })
+          .appendTo($particles);
       }
-    });
 
-    $('.reveal:not(.visible)').each(function () {
-      const $element = $(this);
-      const elementTop = $element.offset().top;
+      // 2. Smooth active navigation scrolling
+      $('a[href^="#"]').not('#downloadCvBtn').on('click', function (e) {
+        const target = $($(this).attr('href'));
+        if (target.length) {
+          e.preventDefault();
+          $('html, body').animate({ scrollTop: target.offset().top - 25 }, 650);
+          $('.navlinks a').removeClass('active');
+          $(this).addClass('active');
+        }
+      });
 
-      if (viewportBottom > elementTop + 45) {
-        $element.addClass('visible');
-
-        $element.find('.progress-bar').each(function () {
-          const width = $(this).data('width');
-          $(this).css('width', width);
-        });
-      }
-    });
-  }
-
-  // Use a single handler for scroll and resize events.
-  $window.on('scroll resize', updatePage);
-  updatePage();
-
-  // Close the mobile menu after selecting a navigation item.
-  $('.nav-link, #navMenu .btn-main, .hero-actions a, .brand, .back-top').on('click', function () {
-    $navMenu.removeClass('show');
-  });
-
-  // Front-end demo only. Connect this form to a Laravel endpoint to send messages.
-  $('#contactForm').on('submit', function (event) {
-    event.preventDefault();
-    $('#formMessage').text(
-      'Thanks! Connect this form to your Laravel mail route to receive messages.'
-    );
-    this.reset();
-  });
-
-  /* ==============================
-    CUSTOM MOUSE FOLLOWER
-  ============================== */
-    const cursor = $('.cursor-glow');
-
-    let mouseX = 0;
-    let mouseY = 0;
-
-    let currentX = 0;
-    let currentY = 0;
-
-    $(document).on('mousemove', function (e) {
-
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-
-        cursor.addClass('active');
-
-    });
-
-    function animateCursor() {
-
-        currentX += (mouseX - currentX) * 0.32;
-        currentY += (mouseY - currentY) * 0.32;
-
-        cursor.css({
-            left: currentX + 'px',
-            top: currentY + 'px'
+      // 3. Subtle mouse-driven 3D tilt effect on cards
+      $('.section, .project, .skill')
+        .on('mousemove', function (e) {
+          const rect = this.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          $(this).css('transform', `perspective(900px) rotateX(${-y * 4}deg) rotateY(${x * 5}deg) translateY(-2px)`);
+        })
+        .on('mouseleave', function () {
+          $(this).css('transform', '');
         });
 
-        requestAnimationFrame(animateCursor);
-    }
+      // 4. Back to top button visibility & click
+      $(window).on('scroll', function () {
+        $('#backTop').fadeToggle($(this).scrollTop() > 450);
+      });
 
-    animateCursor();
+      $('#backTop').on('click', () => {
+        $('html, body').animate({ scrollTop: 0 }, 600);
+      });
 
-    $(document).on('mouseleave', function () {
-        cursor.removeClass('active');
+      // 5. Demo alerts for CV download and Contact form
+      $('#downloadCvBtn').on('click', function (e) {
+        e.preventDefault();
+        alert('Add your CV file link here!');
+      });
+
+      $('.contact-form').on('submit', function (e) {
+        e.preventDefault();
+        alert('Thanks! Connect this form to your Laravel API to receive messages.');
+        this.reset();
+      });
     });
 
-    $(document).on('mouseenter', function () {
-        cursor.addClass('active');
-    });
+    // 6. Preloader Petals & Hide on Load
+    (function initPreloader() {
+      const loader = document.getElementById('sakura-loader');
+      if (!loader) return;
 
-    // Digital globe animation
+      for (let i = 0; i < 22; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'sakura';
+        petal.style.left = (Math.random() * 100) + '%';
+        petal.style.animationDuration = (5 + Math.random() * 7) + 's';
+        petal.style.animationDelay = (-Math.random() * 8) + 's';
+        petal.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
+        loader.appendChild(petal);
+      }
+
+      window.addEventListener('load', function () {
+        loader.classList.add('is-hidden');
+        setTimeout(() => loader.remove(), 750);
+      });
+
+
+      // Digital globe animation ///////////////////////////////////////////////////////////////////////
       const canvas = document.getElementById('earth');
       const ctx = canvas.getContext('2d');
       const power = document.getElementById('power');
@@ -386,12 +356,13 @@ $(document).ready(function () {
       canvas.addEventListener('pointerup', up);
       canvas.addEventListener('pointercancel', up);
 
-      power.addEventListener('click', () => {
-        lightsOn = !lightsOn;
+      function applyLightsState(state) {
+        lightsOn = state;
         document.body.classList.toggle('lights-on', lightsOn);
-        power.setAttribute('aria-pressed', String(lightsOn));
-        power.innerHTML = lightsOn ? '◉ &nbsp; TURN LIGHTS OFF' : '◉ &nbsp; TURN LIGHTS ON';
-      });
+      }
+
+      // Page load ဖြစ်တာနဲ့ မီးဖွင့်ထားချင်ရင် true (ပိတ်ထားချင်ရင် false)
+      applyLightsState(true);
 
       window.addEventListener('resize', resize);
       
@@ -399,4 +370,4 @@ $(document).ready(function () {
       resize();
       animate();
 
-});
+  })();
