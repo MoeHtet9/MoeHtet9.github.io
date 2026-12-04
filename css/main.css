@@ -947,3 +947,349 @@
     background: #1b6ca8;
     color: #ffffff;
   }
+
+/* Responsive refinements: preserve the existing visual style and interactions */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+  overflow-y: auto;
+}
+
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+
+/* Tablet landscape and smaller laptops */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .topbar {
+    padding: 20px clamp(18px, 3vw, 36px);
+  }
+
+  .hero {
+    top: 15%;
+    width: 94%;
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 5.5vw, 4rem);
+    letter-spacing: .12em;
+  }
+
+  .hud-core {
+    width: min(36vw, 320px);
+    height: min(36vw, 320px);
+    min-width: 220px;
+    min-height: 220px;
+  }
+
+  .portrait-stage {
+    width: min(43vw, 460px);
+    height: min(62vh, 540px);
+  }
+
+  .float-panel {
+    width: clamp(160px, 21vw, 205px);
+    padding: 11px;
+  }
+
+  .p1 { left: 2.5%; top: 33%; }
+  .p2 { right: 2.5%; top: 33%; }
+  .p3 { left: 3.5%; bottom: 12%; }
+  .p4 { right: 3.5%; bottom: 12%; }
+  .p5 { top: 76%; }
+
+  .skills {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .section {
+    margin-inline: 14px;
+  }
+}
+
+/* Phones and portrait tablets */
+@media (max-width: 700px) {
+  .topbar {
+    gap: 10px;
+    padding: 14px clamp(12px, 4vw, 18px);
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: clamp(.62rem, 2.4vw, .78rem);
+    letter-spacing: .2em;
+  }
+
+  .status {
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 6px 9px;
+    font-size: .55rem;
+    letter-spacing: .08em;
+  }
+
+  .live-clock {
+    margin-left: 2px;
+    padding-left: 6px;
+  }
+
+  .hero {
+    top: 100px;
+    width: calc(100% - 24px);
+  }
+
+  .kicker {
+    font-size: .58rem;
+    letter-spacing: .22em;
+  }
+
+  h1 {
+    font-size: clamp(1.7rem, 8vw, 2.8rem);
+    letter-spacing: .08em;
+    overflow-wrap: anywhere;
+  }
+
+  .subtitle {
+    font-size: .6rem;
+    letter-spacing: .12em;
+  }
+
+  .scene {
+    height: 820px;
+    min-height: 820px;
+    margin-top: 120px;
+  }
+
+  .hud-core {
+    top: 43%;
+    width: min(68vw, 260px);
+    height: min(68vw, 260px);
+    min-width: 210px;
+    min-height: 210px;
+  }
+
+  .portrait-stage {
+    top: 52%;
+    width: min(82vw, 390px);
+    height: min(480px, 58vh);
+    min-height: 330px;
+  }
+
+  .reveal-reticle {
+    width: min(58vw, 230px);
+    height: min(58vw, 230px);
+  }
+
+  .float-panel {
+    width: clamp(136px, 41vw, 178px);
+    min-height: 102px;
+    padding: 9px;
+  }
+
+  .panel-top {
+    font-size: .5rem;
+    letter-spacing: .1em;
+    margin-bottom: 8px;
+  }
+
+  .panel-title {
+    font-size: clamp(.68rem, 3vw, .78rem);
+    overflow-wrap: anywhere;
+  }
+
+  .panel-desc {
+    font-size: .55rem;
+    line-height: 1.4;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .p1 { left: 2%; top: 7%; }
+  .p2 { right: 2%; top: 7%; }
+  .p3 { left: 2%; bottom: 13%; }
+  .p4 { right: 2%; bottom: 13%; }
+  .p5 { top: 70%; max-width: 70%; }
+
+  .footer-note {
+    width: calc(100% - 24px);
+    white-space: normal;
+    font-size: .52rem;
+    line-height: 1.6;
+  }
+
+  .section {
+    margin: 16px 10px 30px;
+    padding: 0 12px 16px;
+    min-width: 0;
+  }
+
+  .section-title {
+    max-width: calc(100% - 10px);
+    font-size: clamp(1.1rem, 5vw, 1.45rem);
+    padding: 6px 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .skills {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .skill {
+    min-width: 0;
+    padding: 9px 3px;
+    overflow-wrap: anywhere;
+  }
+
+  .skill .symbol {
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
+  }
+
+  .skill small {
+    font-size: clamp(.58rem, 2.5vw, .72rem);
+  }
+
+  .socials {
+    flex-wrap: wrap;
+  }
+
+  .future-project {
+    height: auto;
+    min-height: 220px;
+  }
+
+  .preview-screen {
+    min-height: 180px;
+    padding: 18px;
+  }
+
+  .preview-screen h3 {
+    font-size: clamp(1.25rem, 6vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+
+  .preview-screen p {
+    max-width: 100%;
+  }
+
+  .card-btn {
+    max-width: 100%;
+  }
+}
+
+/* Narrow phones */
+@media (max-width: 420px) {
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .status {
+    font-size: .5rem;
+    letter-spacing: .05em;
+  }
+
+  .scene {
+    height: 790px;
+    min-height: 790px;
+  }
+
+  .float-panel {
+    width: calc(50% - 14px);
+    min-width: 0;
+    min-height: 98px;
+  }
+
+  .p1 { left: 5px; }
+  .p2 { right: 5px; }
+  .p3 { left: 5px; }
+  .p4 { right: 5px; }
+
+  .p5 {
+    width: min(76%, 240px);
+    max-width: 76%;
+    top: 69%;
+  }
+
+  .panel-bars {
+    right: 8px;
+    bottom: 9px;
+  }
+
+  .skills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .section {
+    margin-inline: 7px;
+    padding-inline: 9px;
+  }
+
+  .boot-card {
+    padding: 26px 18px;
+  }
+
+  .boot-title {
+    letter-spacing: .22em;
+    overflow-wrap: anywhere;
+  }
+
+  .boot-sub {
+    letter-spacing: .12em;
+    line-height: 1.5;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 340px) {
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero {
+    width: calc(100% - 18px);
+  }
+
+  h1 {
+    font-size: 1.55rem;
+  }
+
+  .float-panel {
+    width: calc(50% - 10px);
+    padding: 7px;
+  }
+
+  .panel-title {
+    font-size: .65rem;
+  }
+
+  .panel-desc {
+    font-size: .5rem;
+  }
+}
+
+/* Responsive modal sizing */
+@media (max-width: 575px) {
+  .modal-dialog {
+    width: auto;
+    max-width: calc(100% - 16px);
+    margin: 8px;
+  }
+
+  .modal-body {
+    padding: 12px;
+  }
+
+  .tech {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
