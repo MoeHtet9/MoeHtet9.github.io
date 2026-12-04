@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>window.__portfolioStart = performance.now();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KoMoeHtet | Web Developer</title>
+  <link rel="icon" href="images/title_icon.jpg">
+
+  <!-- Bootstrap & Custom Stylesheet -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="is-booting">
+
+  <!-- Boot Loader -->
+  <div id="bootLoader" role="status" aria-live="polite">
+    <div class="boot-card">
+      <div class="boot-emblem" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 8 84 28v44L50 92 16 72V28L50 8Z" stroke="#75edff" stroke-width="2" />
+          <path d="M50 25v50M25 50h50M34 34l32 32M66 34 34 66" stroke="#75edff" stroke-width="2" />
+          <circle cx="50" cy="50" r="6" fill="#b9faff" />
+        </svg>
+      </div>
+      <div class="boot-title">JARVIS SYSTEM</div>
+      <div class="boot-sub">PERSONAL INTERFACE · INITIALIZATION</div>
+      <div class="boot-track">
+        <div class="boot-progress" id="bootProgress"></div>
+      </div>
+      <div class="boot-meta">
+        <span id="bootElapsed">0.00 SEC</span>
+        <span class="boot-percent" id="bootPercent">08%</span>
+      </div>
+      <div class="boot-status">
+        <span id="bootStatus">CONNECTING MODULES</span>
+        <span class="boot-dots"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Background & HUD Effects -->
+  <canvas id="particleField" aria-hidden="true"></canvas>
+  <div id="ambientGlow" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <nav class="topbar" aria-label="System status">
+    <div class="logo">Ko<span style="color:#70eaff">Moe Htet</span> //</div>
+    <div class="status">
+      <i></i>SYSTEM ONLINE <span class="live-clock" id="liveClock">--:--:--</span>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="hero">
+    <div class="kicker">PERSONAL INTERFACE · PROJECT ARCHIVE</div>
+    <div class="subtitle">A DEVELOPER'S DIGITAL UNIVERSE</div>
+  </header>
+
+  <!-- Main Floating Holographic Stage -->
+  <main class="scene" id="scene">
+    <span class="corner c1" aria-hidden="true"></span>
+    <span class="corner c2" aria-hidden="true"></span>
+    <span class="corner c3" aria-hidden="true"></span>
+    <span class="corner c4" aria-hidden="true"></span>
+
+    <!-- Central Holographic Core -->
+    <section class="hud-core" aria-label="Holographic core">
+      <div class="ring"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="ring r4"></div>
+
+      <div class="core-inner">
+        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M50 8 84 28v44L50 92 16 72V28L50 8Z" stroke="#75edff" stroke-width="1.5" />
+          <path d="m50 23 21 12v30L50 77 29 65V35l21-12Z" stroke="#75edff" opacity=".65" />
+          <path d="M50 34v32M34 42l32 16M66 42 34 58" stroke="#75edff" stroke-width="2" />
+          <circle cx="50" cy="50" r="5" fill="#a7f7ff" />
+        </svg>
+      </div>
+
+      <div class="core-caption">DIGITAL CORE</div>
+      <div class="data-label left">CPU // READY</div>
+      <div class="data-label right">DATA // ACTIVE</div>
+    </section>
+
+    <!-- Interactive Portrait & AI Robot Reveal -->
+    <div class="portrait-stage" id="portraitReveal" aria-label="Hover over the portrait to reveal the AI robot">
+      <img
+        class="portrait"
+        src="porfile_images/jarvis-ai-robot.png"
+        alt="Portfolio owner standing with arms crossed"
+      >
+      <img
+        class="portrait robot"
+        src="porfile_images/jarvis-portrait.png"
+        alt="Futuristic AI robot revealed under the pointer"
+      >
+      <span class="reveal-reticle" aria-hidden="true"></span>
+      <div class="reveal-hint"><span></span>MOVE CURSOR</div>
+    </div>
+
+    <!-- Floating Module Panels -->
+    <article
+      class="float-panel p1"
+      role="button"
+      tabindex="0"
+      data-title="About Me"
+      data-code="PROFILE 001"
+      data-description="I'm a Web developer with a strong passion for building web applications that solve real problems. I enjoy working with modern technologies and always strive to write clean, maintainable code."
+      data-tech="07+ Months Experience, 11+ Projects, 10 Technologies"
+    >
+      <div class="panel-top">
+        <span>PROFILE MODULE</span>
+        <span class="panel-index">01</span>
+      </div>
+      <div class="panel-title">ABOUT ME</div>
+      <div class="panel-desc">Who I am · What I build · My journey</div>
+      <div class="panel-line"></div>
+      <div class="panel-bars">
+        <span style="--h:10px"></span>
+        <span style="--h:18px"></span>
+        <span style="--h:14px"></span>
+        <span style="--h:23px"></span>
+      </div>
+    </article>
+
+    <article
+      class="float-panel p2"
+      role="button"
+      tabindex="0"
+      data-title="My Projects"
+      data-code="ARCHIVE 002"
+      data-description="A collection of selected websites, applications and experiments. Replace this text with a short overview of your best work."
+      data-tech="Websites, Applications, Experiments"
+    >
+      <div class="panel-top">
+        <span>PROJECT ARCHIVE</span>
+        <span class="panel-index">02</span>
+      </div>
+      <div class="panel-title">MY PROJECTS</div>
+      <div class="panel-desc">Selected work · Case studies · Builds</div>
+      <div class="panel-line" style="width:75%"></div>
+      <div class="panel-bars">
+        <span style="--h:17px"></span>
+        <span style="--h:9px"></span>
+        <span style="--h:21px"></span>
+        <span style="--h:14px"></span>
+      </div>
+    </article>
+
+    <article
+      class="float-panel p3"
+      role="button"
+      tabindex="0"
+      data-title="Skills & Tools"
+      data-code="SKILLS 003"
+      data-description="The technologies and tools I use to design, develop and ship responsive digital products."
+      data-tech="HTML, CSS, JavaScript, jQuery, Bootstrap"
+    >
+      <div class="panel-top">
+        <span>TECH MATRIX</span>
+        <span class="panel-index">03</span>
+      </div>
+      <div class="panel-title">SKILLS & TOOLS</div>
+      <div class="panel-desc">Frontend · Backend · Design tools</div>
+      <div class="panel-line" style="width:48%"></div>
+      <div class="panel-bars">
+        <span style="--h:8px"></span>
+        <span style="--h:15px"></span>
+        <span style="--h:22px"></span>
+        <span style="--h:19px"></span>
+      </div>
+    </article>
+
+    <article
+      class="float-panel p4"
+      role="button"
+      tabindex="0"
+      data-title="Contact Me"
+      data-code="CONNECT 004"
+      data-description="Have an idea or a project in mind? Add your email address and social links here so people can reach you."
+      data-tech="Email, GitHub, LinkedIn"
+    >
+      <div class="panel-top">
+        <span>COMMUNICATION</span>
+        <span class="panel-index">04</span>
+      </div>
+      <div class="panel-title">CONTACT ME</div>
+      <div class="panel-desc">Let's connect · Start a conversation</div>
+      <div class="panel-line" style="width:65%"></div>
+      <div class="panel-bars">
+        <span style="--h:12px"></span>
+        <span style="--h:22px"></span>
+        <span style="--h:11px"></span>
+        <span style="--h:18px"></span>
+      </div>
+    </article>
+  </main>
+
+  <div class="footer-note">SELECT A HOLOGRAPHIC PANEL TO ACCESS THE MODULE</div>
+
+  <!-- Module Detail Modal -->
+  <div class="modal fade" id="moduleModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header px-4 py-3">
+          <div>
+            <div class="modal-kicker" id="modalCode">MODULE</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <!-- PROFILE 001 -->
+        <div class="modal-body1 p-4">
+          <div class="preview-screen mb-4">
+            <div class="modal-kicker mb-3">HOLOGRAPHIC DATA VIEW</div>
+            <h3 id="previewTitle">MODULE</h3>
+            <div class="row">
+              <p id="modalDescription" class="col-md-8"></p>
+              <img src="porfile_images/komoehtet_img2.png" alt="" class="col-md-4 ms-5" style="max-width: 18rem;">
+              <!-- Social Links -->
+              <div class="socials">
+                <a href="https://github.com/MoeHtet9" target="_blank" aria-label="GitHub">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                </a>
+                <a href="https://www.t.me/MoeHtetr" target="_blank" aria-label="LinkedIn">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div id="modalTech"></div>
+        </div>
+        <!-- ARCHIVE 002 -->
+        <div class="modal-body2 p-4">
+          <div class="preview-screen mb-4">
+            <div class="modal-kicker mb-3">
+              PROJECTS 
+              <a href="main2.html" class="position-absolute top-0 end-0 btn btn-outline-info btn-sm">View All ➤</a>
+            </div>
+            <div class="row g-2">
+              <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="card border-info mb-3 bg-dark future-project" style="max-width: 18rem;">
+                  <div class="card-header">
+                    <img src="images/my_pj9.png" alt="" class="card-img-top">
+                  </div>
+                  <div class="card-body">
+                    <p class="card-text">Chinese 32 Strokes Practice</p>
+                    <div class="tags">
+                      <span class="tag">Html</span>
+                      <span class="tag">CSS</span>
+                      <span class="tag">Bootstrap</span>
+                      <span class="tag">jQuery</span>
+                    </div>
+                  </div>
+                  <div class="d-flex card-footer justify-content-between">
+                    <a class="btn btn-info btn-sm card-btn me-2" href="files/chinese-stroke-master.html" download="files/chinese-stroke-master.html">⇩ Download</a>
+                    <a class="btn btn-outline-info btn-sm card-btn" href="https://github.com/MoeHtet9/Chinese-32-Strokes.git" target="_blank">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                      </svg>
+                      Code
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="card border-info mb-3 bg-dark future-project" style="max-width: 18rem;">
+                  <div class="card-header">
+                    <img src="images/my_pj4.png" alt="" class="card-img-top">
+                  </div>
+                  <div class="card-body">
+                    <p class="card-text">Crypto Holding System</p>
+                    <div class="tags">
+                      <span class="tag">Html</span>
+                      <span class="tag">CSS</span>
+                      <span class="tag">Bootstrap</span>
+                      <span class="tag">jQuery</span>
+                      <span class="tag">PHP</span>
+                      <span class="tag">Laravel</span>
+                      <span class="tag">MySQL</span>
+                    </div>
+                  </div>
+                  <div class="d-flex card-footer justify-content-between">
+                    <a class="btn btn-info btn-sm card-btn" href="https://meshc-web.ethiodeploy.app" target="_blank">⌘ Live</a>
+                    <!-- <a class="btn-outline card-btn" href="https://github.com/MoeHtet9" target="_blank">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                      </svg>
+                      Source Code
+                    </a> -->
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="card border-info mb-3 bg-dark future-project" style="max-width: 18rem;">
+                  <div class="card-header">
+                    <img src="images/my_pj3.png" alt="" class="card-img-top">
+                  </div>
+                  <div class="card-body">
+                    <p class="card-text">Welcome to My Personal Space.</p>
+                    <div class="tags">
+                      <span class="tag">Html</span>
+                      <span class="tag">CSS</span>
+                      <span class="tag">Bootstrap</span>
+                      <span class="tag">jQuery</span>
+                      <span class="tag">PHP</span>
+                      <span class="tag">Laravel</span>
+                      <span class="tag">MySQL</span>
+                    </div>
+                  </div>
+                  <div class="d-flex card-footer justify-content-between">
+                    <!-- <a class="btn-main card-btn" href="https://habit-tracker-6m6p.onrender.com/" target="_blank">⌘ Live</a> -->
+                    <a class="btn btn-sm btn-outline-info card-btn" href="https://github.com/MoeHtet9/yout_tet_yar_yar.git" target="_blank">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                      </svg>
+                      Code
+                    </a>
+                </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="modalTech"></div>
+        </div>
+        <!-- SKILLS 003 -->
+        <div class="modal-body3 p-4">
+          <div class="preview-screen mb-4">
+            <section class="section" id="skills">
+              <h2 class="section-title">TECHNOLOGIES</h2>
+              <div class="skills">
+                <div class="skill">
+                  <span class="symbol">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/>
+                    </svg>
+                  </span>
+                  <small>HTML</small>
+                </div>
+                <div class="skill">
+                  <span class="symbol">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/>
+                    </svg>
+                  </span>
+                  <small>CSS</small>
+                </div>
+                <div class="skill">
+                  <span class="symbol">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M6.804 12.925v4.316h4.577c.724 0 1.29-.166 1.696-.498.412-.338.618-.824.618-1.458 0-.657-.206-1.15-.618-1.48-.407-.333-.972-.5-1.696-.5H6.804zm0-6.243v3.806h4.02c.666 0 1.19-.153 1.573-.46.382-.307.574-.746.574-1.317 0-.603-.192-1.045-.574-1.328-.383-.282-.907-.423-1.573-.423h-4.02zM0 4.867C0 2.179 2.179 0 4.867 0h14.266C21.821 0 24 2.179 24 4.867v14.266C24 21.821 21.821 24 19.133 24H4.867C2.179 24 0 21.821 0 19.133V4.867zm4.19-1.028v16.322h7.694c1.584 0 2.838-.363 3.762-1.089.929-.73 1.394-1.745 1.394-3.044 0-.91-.235-1.662-.706-2.256-.466-.599-1.132-.995-1.997-1.188v-.062c.626-.177 1.126-.508 1.501-.992.375-.49.563-1.092.563-1.807 0-1.151-.412-2.03-1.236-2.636-.823-.605-1.976-.908-3.458-.908H4.19z"/>
+                    </svg>
+                  </span>
+                  <small>BootStrap</small>
+                </div>
+                <div class="skill">
+                  <span class="symbol">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.345 1.265 4.185 1.992.42.39.48.945.305 1.41-.33.84-1.305 1.125-2.205.825-.675-.225-1.05-.66-1.365-1.26l-1.83 1.065c.27.585.645 1.065 1.14 1.44 1.245.945 3.15 1.11 4.65.585.675-.255 1.29-.675 1.665-1.335.42-.72.51-1.695.36-2.52l.001-.001zm-10.35-5.73H9.39v6.24c0 1.44-.36 1.98-1.26 1.98-.54 0-.87-.21-1.14-.57l-1.62 1.02c.48.87 1.32 1.38 2.55 1.38 2.13 0 3.765-1.17 3.765-3.6V12.546z"/>
+                    </svg>
+                  </span>
+                  <small>JavaScript</small>
+                </div>
+                <div class="skill">
+                  <span class="symbol">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M16.848 16.092c1.198-.927 2.027-2.297 2.248-3.835-.575 1.074-1.452 1.976-2.502 2.573-1.484.844-3.274.996-4.888.423-1.879-.667-3.275-2.26-3.733-4.212-.413-1.76-.06-3.635.962-5.125-1.425 1.229-2.248 3.047-2.189 4.922.058 1.84.933 3.597 2.387 4.725 1.484 1.153 3.437 1.57 5.265 1.12 1.006-.248 1.918-.752 2.445-1.581v-.004zm4.555-3.44c-.433 2.536-2.15 4.749-4.537 5.792-2.656 1.161-5.826.863-8.176-.81-2.467-1.756-3.854-4.746-3.662-7.768.146-2.288 1.229-4.47 2.976-5.98C4.884 5.995 2.596 8.674 2.084 11.98c-.626 4.041 1.384 8.212 4.97 10.17 3.504 1.914 8.027 1.622 11.224-.736 1.946-1.435 3.192-3.65 3.53-6.062.087-.617.097-1.246.022-1.7-.042-.01.209-.02.273-.002zm-3.297-7.79c.456.678.736 1.471.787 2.288.078 1.245-.364 2.517-1.221 3.431-.854.91-2.094 1.416-3.337 1.363-1.424-.061-2.762-.845-3.516-2.058-.634-1.021-.837-2.285-.553-3.452.239-.98.786-1.884 1.547-2.548-.764.455-1.399 1.12-1.825 1.902-.573 1.053-.723 2.313-.412 3.471.333 1.243 1.182 2.33 2.299 2.948 1.236.684 2.757.764 4.063.214 1.223-.515 2.186-1.544 2.616-2.797.335-.976.332-2.065-.014-3.043-.17-.48-.417-.925-.72-1.326l.131.535z"/>
+                    </svg>
+                  </span>
+                  <small>JQuery</small>
+                </div>
+                <div class="skill">
+                  <span class="symbol">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M23.562 6.082a.365.365 0 0 0-.026-.089.43.43 0 0 0-.024-.053.369.369 0 0 0-.053-.061.425.425 0 0 0-.04-.037l-4.537-2.617a.365.365 0 0 0-.365 0l-4.536 2.617a.365.365 0 0 0-.183.317v4.79l-3.658 2.112V3.896a.365.365 0 0 0-.182-.316L5.422.963a.365.365 0 0 0-.365 0L.52 3.58a.365.365 0 0 0-.183.316v14.374c0 .13.07.25.183.316l4.537 2.617a.365.365 0 0 0 .365 0l9.073-5.234a.365.365 0 0 0 .183-.316v-4.79l3.658-2.112v9.186c0 .13.07.25.183.316l4.536 2.617a.365.365 0 0 0 .548-.316V6.197a.37.37 0 0 0-.02-.115ZM18.2 3.978l3.806 2.196-3.806 2.197-3.806-2.197L18.2 3.978Zm-3.175 10.089-8.342 4.813v-4.39l3.658-2.111.003-.002 4.681-2.702v4.392ZM5.24 1.694l3.806 2.196-3.806 2.197-3.806-2.197L5.24 1.694ZM1.068 4.528l3.807 2.197v8.781L1.068 13.31V4.528Zm4.172 15.744-3.807-2.196v-.001l3.807-2.196 3.806 2.196-3.806 2.197Zm17.59 1.132-3.806-2.196v-8.78l3.806-2.198v13.174Z"/>
+                    </svg>
+                  </span>
+                  <small>Laravel</small>
+                </div>
+                <div class="skill">
+                  <span class="symbol">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 5.25c-6.627 0-12 2.462-12 5.5v4.5c0 2.092 2.52 3.91 6.224 4.835l.835-3.835c-1.71-.428-2.934-1.224-3.03-2.165h2.966c2.65 0 4.8-1.343 4.8-3 0-.897-.638-1.702-1.644-2.25 1.006-.548 1.644-1.353 1.644-2.25 0-.114-.012-.226-.034-.335h.24c6.627 0 12 2.462 12 5.5v4.5c0 3.038-5.373 5.5-12 5.5v-2.25c4.97 0 9-1.455 9-3.25v-1.35c-1.88.91-4.78 1.6-8.1 1.6h-1.8l-1.2 5.5h-2.5l2.7-12.375h3.3c2.485 0 4.5 1.12 4.5 2.5 0 1.38-2.015 2.5-4.5 2.5H7.2l-.6 2.75h2.1c2.485 0 4.5 1.12 4.5 2.5 0 .46-.22.89-.6 1.26l.45 2.04C16.85 18.65 19.5 17.2 19.5 15.25V12c0-2.07-3.357-3.75-7.5-3.75v-3Z"/>
+                    </svg>
+                  </span>
+                  <small>PHP</small>
+                </div>
+                <div class="skill">
+                  <span class="symbol">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M16.405 5.501c-.115 0-.23.005-.345.01-.416-.574-.824-1.158-1.337-1.646a7.105 7.105 0 0 0-2.006-1.307C11.918 2.186 11.09 1.855 10.23 1.6c-.452-.126-.96-.195-1.39-.044-.237.09-.52.178-.62.43-.073.204.063.394.2.525.492.473 1.126.742 1.72 1.072.811.452 1.612.927 2.275 1.59.436.447.826.953 1.073 1.532.047.121.1.247.11.384-.368.184-.779.231-1.179.31-.831.147-1.674.21-2.506.357a21.132 21.132 0 0 0-4.296 1.226c-.942.368-1.874.8-2.668 1.432-.51.405-.963.9-1.179 1.527-.11.31-.126.663-.01.979.131.347.415.6.726.784.426.258.91.379 1.389.495.368.09.747.147 1.126.21.174.032.353.058.526.09-.053.047-.11.095-.163.142-.584.531-1.147 1.084-1.658 1.684-.62.731-1.179 1.526-1.647 2.368-.237.431-.484.879-.542 1.379-.032.279.01.584.195.805.195.237.51.315.8.352.358.042.721.021 1.079-.01.595-.058 1.184-.179 1.763-.326.7-.184 1.395-.4 2.063-.668.426-.168.837-.379 1.263-.537.131-.047.268-.1.41-.11-.021.11-.079.205-.126.305-.216.473-.473.926-.663 1.41-.137.353-.242.731-.2 1.11.032.274.168.542.389.705.237.174.547.216.831.216.41 0 .821-.058 1.226-.131.695-.132 1.379-.321 2.047-.558.59-.21 1.168-.463 1.721-.763.321-.174.637-.368.926-.595.126-.1.253-.2.358-.326.074-.089.147-.205.121-.326-.026-.11-.147-.158-.247-.189-.3-.095-.616-.126-.926-.168-.647-.084-1.3-.137-1.947-.247a13.106 13.106 0 0 1-2.552-.695c-.363-.137-.737-.284-1.052-.51-.121-.084-.247-.184-.305-.321a.365.365 0 0 1 .021-.331c.137-.221.4-.326.637-.405.51-.168 1.052-.237 1.584-.3 1.052-.126 2.11-.189 3.168-.263 1.258-.09 2.515-.195 3.763-.4.684-.11 1.368-.258 2.01-.51.4-.158.784-.368 1.095-.668.253-.242.442-.558.479-.905.037-.363-.1-.716-.289-1.021-.31-.495-.758-.889-1.221-1.242a15.323 15.323 0 0 0-2.589-1.61 12.164 12.164 0 0 1-.821-.447c-.037-.026-.084-.053-.1-.095-.016-.053.032-.1.074-.126.279-.179.589-.305.889-.442.484-.216.979-.426 1.437-.7.268-.158.531-.337.731-.579.168-.2.268-.463.247-.726-.021-.247-.158-.479-.342-.642-.237-.21-.537-.326-.842-.41-.358-.095-.726-.131-1.095-.131Zm-4.962 4.35c.263.01.521.084.742.226.158.1.3.253.337.442.037.2-.079.4-.237.515-.21.153-.468.216-.721.258-.489.084-.989.089-1.479.047-.237-.021-.484-.063-.689-.189-.137-.084-.258-.221-.258-.389 0-.179.137-.326.289-.41.258-.147.558-.205.853-.242.437-.053.874-.068 1.301-.058Z"/>
+                    </svg>
+                  </span>
+                  <small>MySQL</small>
+                </div>
+                <div class="skill">
+                  <span class="symbol">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L14.68 6.84v6.71c.171.084.331.199.471.34.719.721.719 1.884 0 2.602-.719.719-1.881.719-2.6 0-.719-.719-.719-1.885 0-2.605.164-.164.354-.289.551-.376V6.652a1.807 1.807 0 0 1-.551-.376c-.547-.545-.674-1.345-.395-2.003L9.443 1.56 1.272 9.732c-.604.603-.604 1.582 0 2.189l10.478 10.478c.605.604 1.584.604 2.189 0l9.607-9.607c.604-.606.604-1.585 0-2.187z"/>
+                    </svg>
+                  </span>
+                  <small>Git</small>
+                </div>
+              </div>
+            </section>
+          </div>          
+        </div>
+        <!-- CONNECT 004 -->
+        <div class="modal-body4 p-4">
+          <div class="preview-screen mb-4">
+            <section class="section" id="contact">
+              <h2 class="section-title">✉ Contact Me</h2>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="about-card h-100">
+                    <h6>
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="16" x="2" y="4" rx="2"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                      </svg> moehtet17112024@gmail.com<br>
+                    </h6>
+
+                    <h6 class="mt-3">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 2L11 13"/>
+                        <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+                      </svg> Telegram &middot; @moehtetr<br>
+                    </h6>
+
+                    <h6 class="mt-3">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+                      </svg> +959 792899718 <br>
+                    </h6>
+
+                    <h6 class="mt-3">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+                      </svg> Yangon, Myanmar<br>
+                    </h6>
+
+                    <h6 class="mt-3">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                      </svg> Available for remote work
+                    </h6>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="contact-form reveal w-100 h-100">
+                      Have a project idea or want to work together?<br><br>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

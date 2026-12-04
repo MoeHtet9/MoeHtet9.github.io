@@ -451,8 +451,8 @@ a {
   width:0;
   transition:width 1.5s cubic-bezier(.2,.8,.2,1)
 }
-/* Projects */
-    .project-card {
+Projects
+.project-card {
   height:100%;
   background:linear-gradient(145deg,#0a1b31,#061225);
   border:1px solid rgba(50,130,220,.24);

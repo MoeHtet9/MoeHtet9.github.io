@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ko Moe Htet — Portfolio</title>
+  <link rel="icon" href="images/title_icon.jpg">
+
+  <!-- Bootstrap & Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main2.css">
+  
+</head>
+<body>
+
+  <!-- Boot Screen -->
+  <div class="boot-overlay" id="boot">
+    <div class="boot-box">
+      <h3 class="boot-logo">
+        ➤
+      </h3>
+      <div class="boot-bar"><span></span></div>
+      <div style="margin-top: 12px; color: #527f96">PLEASE WAIT...</div>
+    </div>
+  </div>
+
+  <!-- Ambient Cursor Glow & Starfield -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="stars"></div>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">[ <a href="main.html" class="brand">Back to home ➤</a> ]</div>
+    <div class="status"><i></i>SYSTEM ONLINE</div>
+  </header>
+
+  <!-- Sticky Projector Stage -->
+  <main>
+    <section class="stage">
+      <div class="projection" id="projection">
+        <div class="holo-screen" id="holoScreen">
+          <div class="fx-layer" id="particles"></div>
+          <i class="corner tl"></i>
+          <i class="corner tr"></i>
+          <i class="corner bl"></i>
+          <i class="corner br"></i>
+          <div class="scan-flash"></div>
+
+          <div class="screen-top">
+            <div class="eyebrow">SCROLL DOWN</div>
+            <div class="screen-code">— 2026</div>
+          </div>
+
+          <div class="slides">
+            <!-- Projects -->
+            <section class="slide" data-title="SELECTED PROJECTS">
+              <h2><div class="kicker">11 / PROJECTS</div></h2>
+              <div class="row g-3">
+                <!-- Project 1 -->
+                <div class="col-md-6 col-lg-4 reveal">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="images/my_pj9.png" alt="E-commerce dashboard">
+                        </div>
+                        <div class="project-content">
+                            <span class="tag" style="font-size: 15px;">Chinese 32 Strokes</span>
+                            <h3 class="mt-2">Chinese 32 Strokes Practice</h3>
+                            <p>An interactive web-based learning platform designed to help users practice and master the 32 basic Chinese character strokes. Featuring a clean, user-friendly interface with hands-on stroke practice to improve Chinese writing skills, accuracy, and confidence.</p>
+                            <div class="tags mt-4">
+                                <span class="tag">Html</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">Bootstrap</span>
+                                <span class="tag">jQuery</span>
+                            </div>
+                            <div class="project-actions">
+                                <a class="btn-main" href="files/chinese-stroke-master.html" download="files/chinese-stroke-master.html">Download File</a>
+                                <a class="btn-outline" href="https://github.com/MoeHtet9/Chinese-32-Strokes.git" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- Project 2 -->
+                <div class="col-md-6 col-lg-4 reveal">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="images/my_pj1.jpg" alt="E-commerce dashboard">
+                        </div>
+                        <div class="project-content">
+                            <span class="tag" style="font-size: 15px;">Frontend Practice</span>
+                            <h3 class="mt-2">Responsive Web Design Project</h3>
+                            <p>A practice project focused on creating modern, clean, and fully responsive web layouts that provide a seamless user experience across desktop, tablet, and mobile devices.</p>
+                            <div class="tags">
+                                <span class="tag">Html</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">Bootstrap</span>
+                                <span class="tag">jQuery</span>
+                            </div>
+                            <div class="project-actions">
+                                <a class="btn-main" href="https://htooeinthinpj.gt.tc/?i=1" target="_blank">Live Demo</a>
+                                <a class="btn-outline" href="https://github.com/MoeHtet9/learning-projects/tree/main/task-2" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- Project 3 -->
+                <div class="col-md-6 col-lg-4 reveal">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="images/my_pj2.jpg" alt="E-commerce dashboard">
+                        </div>
+                        <div class="project-content">
+                            <span class="tag" style="font-size: 15px;">Full-Stack Project</span>
+                            <h3 class="mt-2">Role-Based Blog Management System V1</h3>
+                            <p>A role-based blog platform where only admin-approved authors can create and publish posts, while regular users can browse and read published content. The system provides separate permissions for Admins, Authors, and Users to ensure secure and organized content management.</p>
+                            <div class="tags">
+                                <span class="tag">Html</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">Bootstrap</span>
+                                <span class="tag">jQuery</span>
+                                <span class="tag">PHP</span>
+                                <span class="tag">MySQL</span>
+                            </div>
+                            <div class="project-actions">
+                                <a class="btn-main" href="https://komoehtetblog.gt.tc/index.php" target="_blank">Live Demo</a>
+                                <a class="btn-outline" href="https://github.com/MoeHtet9/MyBlog.git" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- Project 4 -->
+                <div class="col-md-6 col-lg-4 reveal">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="images/my_pj4.png" alt="E-commerce dashboard">
+                        </div>
+                        <div class="project-content">
+                            <span class="tag" style="font-size: 15px;">Full-Stack Project</span>
+                            <h3 class="mt-2">Crypto Holding System</h3>
+                            <p>Your Digital Assets, Your Future.<br>Manage, Monitor, and Track Your Crypto Assets with Ease.<br>"Think Smart. Invest Wisely. Grow Digitally."</p>
+                            <div class="tags">
+                                <span class="tag">Html</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">Bootstrap</span>
+                                <span class="tag">jQuery</span>
+                                <span class="tag">PHP</span>
+                                <span class="tag">Laravel</span>
+                                <span class="tag">MySQL</span>
+                            </div>
+                            <div class="project-actions">
+                                <a class="btn-main" href="https://meshc-web.ethiodeploy.app" target="_blank">Live Demo</a>
+                                <!-- <a class="btn-outline" href="https://github.com/MoeHtet9" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a> -->
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- Project 5 -->
+                <div class="col-md-6 col-lg-4 reveal">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="images/team_pj1.jpg" alt="E-commerce dashboard">
+                        </div>
+                        <div class="project-content">
+                            <span class="tag" style="font-size: 15px;">Team Project</span>
+                            <h3 class="mt-2">I was involved in the frontend department.</h3>
+                            <p>Secure Message is a web application designed for secure message sharing. It allows users to encrypt messages with a password, send and store them safely, and easily manage both received and sent messages through a clean, user-friendly dashboard.</p>
+                            <div class="tags">
+                                <span class="tag">Html</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">jQuery</span>
+                            </div>
+                            <div class="project-actions">
+                                <a class="btn-main" href="https://encrypted-text-sharing-platform-production.up.railway.app" target="_blank">Live Demo</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- Project 6 -->
+                <div class="col-md-6 col-lg-4 reveal">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="images/my_pj3.png" alt="E-commerce dashboard">
+                        </div>
+                        <div class="project-content">
+                            <span class="tag" style="font-size: 15px;">Full-Stack Project</span>
+                            <h3 class="mt-2">Welcome to My Personal Space.</h3>
+                            <p>Yout Tet Yar Yar<br>Let's keep learning new things every day and continue building a better version of ourselves.<br>"Let's create a better life tomorrow than we have today."</p>
+                            <div class="tags">
+                                <span class="tag">Html</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">Bootstrap</span>
+                                <span class="tag">jQuery</span>
+                                <span class="tag">PHP</span>
+                                <span class="tag">Laravel</span>
+                                <span class="tag">MySQL</span>
+                            </div>
+                            <div class="project-actions">
+                                <!-- <a class="btn-main" href="https://habit-tracker-6m6p.onrender.com/" target="_blank">Live Demo</a> -->
+                                <a class="btn-outline" href="https://github.com/MoeHtet9/yout_tet_yar_yar.git" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- Project 7 -->
+                <div class="col-md-6 col-lg-4 reveal">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="images/team_pj2.jpg" alt="E-commerce dashboard">
+                        </div>
+                        <div class="project-content">
+                            <span class="tag" style="font-size: 15px;">Team Project</span>
+                            <h3 class="mt-2">I was involved in the frontend department.</h3>
+                            <p>Habit Tracker is a productivity web application designed to help users build consistent daily habits. It allows users to create custom schedules, track daily and weekly habits, monitor completion progress, view monthly statistics, and switch between Light and Pro modes through a clean, user-friendly dashboard.</p>
+                            <div class="tags">
+                                <span class="tag">Html</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">jQuery</span>
+                            </div>
+                            <div class="project-actions">
+                                <a class="btn-main" href="https://habit-tracker-6m6p.onrender.com/" target="_blank">Live Demo</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- Project 8 -->
+                <div class="col-md-6 col-lg-4 reveal">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="images/my_pj5.png" alt="E-commerce dashboard">
+                        </div>
+                        <div class="project-content">
+                            <span class="tag" style="font-size: 15px;">Python Telegram Bot</span>
+                            <h3 class="mt-2">Telegram Bot</h3>
+                            <p>"Automate Your Tasks. Save Time. Build an Easier Life with Technology."</p>
+                            <div class="tags">
+                                <span class="tag">Telegram Bot Python</span>
+                            </div>
+                            <!-- <div class="project-actions">
+                                <a class="btn-main" href="https://t.me/meshc_bot" target="_blank">Live Demo</a>
+                                <a class="btn-outline" href="https://github.com/MoeHtet9" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+                            </div> -->
+                        </div>
+                    </article>
+                </div>
+                <!-- Project 9 -->
+                <div class="col-md-6 col-lg-4 reveal">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="images/my_pj6.png" alt="E-commerce dashboard">
+                        </div>
+                        <div class="project-content">
+                            <span class="tag" style="font-size: 15px;">Full-Stack Project</span>
+                            <h3 class="mt-2">Online Shopping Platform</h3>
+                            <p>Your Shopping, Your Style, Your Convenience.<br>Discover a seamless online shopping experience where you can explore products, find your favorites, and shop with ease.<br>"Shop Smart. Shop Easy. Enjoy More."</p>
+                            <div class="tags">
+                                <span class="tag">Html</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">Bootstrap</span>
+                                <span class="tag">jQuery</span>
+                                <span class="tag">PHP</span>
+                                <span class="tag">Laravel</span>
+                                <span class="tag">MySQL</span>
+                            </div>
+                            <div class="project-actions">
+                                <!-- <a class="btn-main" href="https://komoehtetblog.gt.tc/index.php" target="_blank">Live Demo</a> -->
+                                <a class="btn-outline" href="https://github.com/MoeHtet9/zayban.git" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- Project 10 -->
+                <div class="col-md-6 col-lg-4 reveal">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="images/my_pj7.png" alt="E-commerce dashboard">
+                        </div>
+                        <div class="project-content">
+                            <span class="tag" style="font-size: 15px;">Team Project</span>
+                            <h3 class="mt-2">Role-Based Blog Management System V2</h3>
+                            <p>A role-based blog platform where only admin-approved authors can create and publish posts, while regular users can browse and read published content. The system provides separate permissions for Admins, Authors, and Users to ensure secure and organized content management.</p>
+                            <div class="tags">
+                                <span class="tag">Html</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">Bootstrap</span>
+                                <span class="tag">jQuery</span>
+                                <span class="tag">PHP</span>
+                                <span class="tag">Laravel</span>
+                                <span class="tag">MySQL</span>
+                            </div>
+                            <div class="project-actions">
+                                <!-- <a class="btn-main" href="https://encrypted-text-sharing-platform-production.up.railway.app" target="_blank">Live Demo</a> -->
+                                <a class="btn-outline" href="https://github.com/MoeHtet9/ko_moe_htet_blog.git" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- Project 11 -->
+                <div class="col-md-6 col-lg-4 reveal">
+                    <article class="project-card">
+                        <div class="project-image">
+                            <img src="images/my_pj8.png" alt="E-commerce dashboard">
+                        </div>
+                        <div class="project-content">
+                            <span class="tag" style="font-size: 15px;">“Made with Love and Devotion.”</span>
+                            <p class="mt-3">ဓမ္မအလင်းရောင်ဖြင့် ဘဝလမ်းခရီးကို လင်းလက်စေပြီး ကောင်းမြတ်သော အတွေးအခေါ်နှင့် စိတ်အေးချမ်းမှုတို့ကို ရှာဖွေကြမယ်။</p>
+                            <div class="tags">
+                                <span class="tag">Html</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">Bootstrap</span>
+                                <span class="tag">jQuery</span>
+                            </div>
+                            <!-- <div class="project-actions">
+                                <a class="btn-main" href="https://htooeinthinpj.gt.tc/?i=1" target="_blank">Live Demo</a>
+                                <a class="btn-outline" href="https://github.com/MoeHtet9/learning-projects/tree/main/task-2" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+                            </div> -->
+                        </div>
+                    </article>
+                </div>
+            </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div class="beam"><div class="beam-rays"></div></div>
+      <div class="projector" aria-label="Hologram projector"></div>
+      <div class="base"></div>
+      <div class="hint">PROJECTOR ACTIVE</div>
+    </section>
+
+    <!-- Scroll Track Steps -->
+    <div class="scroll-track" aria-hidden="true">
+      <div class="step"></div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/main2.js"></script>
+  <script src="js/old_app1.js"></script>
+  
+</body>
+</html>
