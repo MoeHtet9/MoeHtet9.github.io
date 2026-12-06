@@ -12,7 +12,6 @@
 
   html {
     scroll-behavior: smooth;
-    overflow: hidden;
   }
 
   body {
@@ -804,14 +803,13 @@
     .hero { top: 105px; }
     .topbar { padding: 18px; }
     .hud-core { top: 43%; width: 260px; height: 260px; }
-    .portrait-stage { left: 50%; top: 53%; width: min(82vw, 390px); height: 480px; transform: translate(-50%, -50%); }
+    .portrait-stage { display: none;}
     .portrait { inset: 0; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
     .reveal-reticle { width: 230px; height: 230px; }
     .p1 { left: 4%; top: 8%; }
     .p2 { right: 4%; top: 8%; }
-    .p3 { left: 4%; bottom: 15%; }
-    .p4 { right: 4%; bottom: 15%; }
-    .p5 { top: 69%; }
+    .p3 { left: 4%; top: 30%; }
+    .p4 { right: 4%; top: 30%; }
     .float-panel { width: clamp(140px, 42vw, 185px); min-height: 105px; padding: 10px; }
     .panel-title { font-size: .78rem; }
     .panel-desc { font-size: .58rem; }
